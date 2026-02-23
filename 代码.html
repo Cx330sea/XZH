@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>遇见你，是我的小幸运</title>
+    <style>
+        :root {
+            /* 调整为奶油马卡龙调色板：柔和但不阴暗 */
+            --bg-color: #fff5f6;
+            /* 极淡的奶油粉，接近白 */
+            --container-bg: #ffffff;
+            --text-color: #bd4b6e;
+            /* 深玫瑰色，稳重不刺眼 */
+            --yes-btn-color: #ff99aa;
+            /* 柔和的樱粉色 */
+            --no-btn-color: #e2e2e2;
+            /* 浅灰色 */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--bg-color);
+            font-family: "Microsoft YaHei", sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: var(--container-bg);
+            padding: 40px;
+            border-radius: 30px;
+            /* 阴影也调淡，增加通透感 */
+            box-shadow: 0 15px 35px rgba(228, 180, 190, 0.2);
+            max-width: 80%;
+            transition: all 0.3s ease;
+        }
+
+        #main-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        h1 {
+            color: var(--text-color);
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            min-height: 2.4rem;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+        }
+
+        #yes-btn {
+            background-color: var(--yes-btn-color);
+            color: white;
+            /* 按钮阴影也变得更柔和 */
+            box-shadow: 0 8px 15px rgba(255, 153, 170, 0.3);
+        }
+
+        #no-btn {
+            background-color: var(--no-btn-color);
+            color: #888;
+        }
+
+        /* 成功页样式 */
+        .hidden {
+            display: none;
+        }
+
+        .success-content h1 {
+            color: #d65a8d;
+            font-size: 2.2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 初始问询页面 -->
+    <div class="container" id="question-page">
+        <img src="images\image1.png" id="main-img" alt="表情包">
+        <h1 id="question-text">你喜欢我吗？(๑• . •๑)</h1>
+        <div class="buttons">
+            <button id="yes-btn">好呀</button>
+            <button id="no-btn">不</button>
+        </div>
+    </div>
+
+    <!-- 成功后的页面 -->
+    <div class="container hidden" id="success-page">
+        <img src="images\image1.png" id="success-img" alt="心心">
+        <div class="success-content">
+            <h1>我就知道你也是！❤️</h1>
+            <p style="color: #999;">我们要一直在一起哦~</p>
+        </div>
+    </div>
+
+    <script>
+        const prompts = [
+            { text: "不嘛，再想想？", img: "images/image2.png" },
+            { text: "我会对你超级好的！", img: "images/image3.png" },
+            { text: "真的不考虑一下吗？", img: "images/image2.png" },
+            { text: "我会伤心的呜呜呜...", img: "images/image3.png" },
+            { text: "不行！点那个粉色的！", img: "images/image2.png" }
+        ];
+
+        let currentPromptIndex = 0;
+        let yesFontSize = 1.2;
+
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const questionText = document.getElementById('question-text');
+        const mainImg = document.getElementById('main-img');
+        const questionPage = document.getElementById('question-page');
+        const successPage = document.getElementById('success-page');
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const name = urlParams.get('name');
+        if (name) {
+            questionText.innerText = `${name}，你喜欢我吗？(๑• . •๑)`;
+        }
+
+        noBtn.addEventListener('click', () => {
+            const current = prompts[currentPromptIndex];
+            questionText.innerText = current.text;
+            mainImg.src = current.img;
+
+            currentPromptIndex = (currentPromptIndex + 1) % prompts.length;
+
+            yesFontSize += 0.4;
+            yesBtn.style.fontSize = `${yesFontSize}rem`;
+            yesBtn.style.padding = `${12 + yesFontSize * 2}px ${30 + yesFontSize * 5}px`;
+
+            if (yesFontSize > 5) {
+                noBtn.style.display = 'none';
+            }
+        });
+
+        yesBtn.addEventListener('click', () => {
+            questionPage.classList.add('hidden');
+            successPage.classList.remove('hidden');
+        });
+    </script>
+</body>
+
+</html>
